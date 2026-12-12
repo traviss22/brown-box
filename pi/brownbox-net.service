@@ -1,0 +1,14 @@
+[Unit]
+Description=Brown Box helper (serves the display software, runs Wi-Fi and Bluetooth for it)
+After=NetworkManager.service bluetooth.service
+Wants=NetworkManager.service bluetooth.service
+
+[Service]
+# Runs as root so nmcli and bluetoothctl can change settings. It only listens on 127.0.0.1.
+ExecStart=/usr/bin/python3 /home/pi/brownbox/pi/brownbox-net.py
+Environment=BROWNBOX_WEB=/home/pi/brownbox
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

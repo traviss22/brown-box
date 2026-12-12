@@ -1,0 +1,128 @@
+<title>Brown Box</title>
+<style>
+/* Layout: one device on a dark workbench mat, scaled to fit; kiosk mode = bare LCD fullscreen (for the Pi). */
+:root {
+  --mat: #1b1916;          /* workbench mat */
+  --mat-line: #26231f;
+  --case-hi: #a3846a;      /* tan-brown case, lit edge */
+  --case: #8c6d55;
+  --case-lo: #6c513e;
+  --recess: #5b4333;
+  --key: #ecebe4;          /* off-white rubber keys */
+  --key-lo: #c9c7bd;
+  --key-ink: #1f1d1a;
+  --well: #5d5b57;         /* grey key surround */
+  --text: #cfc6ba;
+  --text-dim: #8d847a;
+  --ui: ui-sans-serif, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+[hidden] { display: none !important; }
+body {
+  background: var(--mat); color: var(--text); font-family: var(--ui);
+  background-image: linear-gradient(var(--mat-line) 1px, transparent 1px), linear-gradient(90deg, var(--mat-line) 1px, transparent 1px);
+  background-size: 32px 32px; overflow: hidden;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0; box-sizing: border-box;
+  -webkit-user-select: none; user-select: none; touch-action: manipulation;
+}
+#stage { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+#fit { position: relative; flex: 0 0 auto; }
+#device {
+  position: absolute; left: 0; top: 0; width: 540px; height: 1000px; transform-origin: 0 0;
+  border-radius: 46px 46px 40px 40px;
+  background: linear-gradient(160deg, var(--case-hi), var(--case) 38%, var(--case-lo));
+  box-shadow: 0 30px 60px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.18), inset 0 -3px 0 rgba(0,0,0,.25);
+}
+#recess { position: absolute; left: 22px; top: 56px; width: 376px; height: 512px; border-radius: 26px; background: linear-gradient(170deg, var(--case-lo), var(--case) 60%); box-shadow: inset 0 3px 6px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.12); }
+#brand { position: absolute; left: 22px; top: 60px; width: 376px; text-align: center; font: 800 15px/1 var(--ui); letter-spacing: .32em; color: var(--case-lo); text-shadow: 0 1px 0 rgba(255,255,255,.22), 0 -1px 0 rgba(0,0,0,.25); }
+#screen { position: absolute; left: 45px; top: 88px; width: 330px; height: 440px; background: #000; border-radius: 4px; box-shadow: 0 0 0 6px #2a2622, 0 0 0 7px rgba(255,255,255,.08); overflow: hidden; }
+#lcd { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.col { position: absolute; left: 414px; top: 60px; width: 78px; height: 478px; border-radius: 40px; background: var(--well); box-shadow: inset 0 3px 6px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.14); }
+.pad { position: absolute; left: 60px; top: 616px; width: 300px; height: 294px; border-radius: 22px; background: var(--well); box-shadow: inset 0 3px 6px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.14); }
+.fpad { position: absolute; left: 404px; top: 616px; width: 100px; height: 294px; border-radius: 40px; background: var(--well); box-shadow: inset 0 3px 6px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.14); }
+.k {
+  position: absolute; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  background: linear-gradient(var(--key), var(--key-lo)); color: var(--key-ink); font: 700 22px/1 var(--ui);
+  border-radius: 12px; border: 0; padding: 0; cursor: pointer;
+  box-shadow: 0 4px 0 #8f8c82, 0 6px 8px rgba(0,0,0,.4), inset 0 1px 0 #fff;
+  transition: transform .04s, box-shadow .04s;
+}
+.k.soft { border-radius: 14px; }
+.k.fn { border-radius: 26px; font-size: 17px; letter-spacing: .02em; }
+.k.down { transform: translateY(3px); box-shadow: 0 1px 0 #8f8c82, 0 2px 4px rgba(0,0,0,.4), inset 0 1px 0 #fff; background: linear-gradient(var(--key-lo), var(--key)); }
+.k:focus-visible { outline: 3px solid #f0c66a; outline-offset: 2px; }
+.screw { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #b49274, #5d4535); box-shadow: inset 0 0 0 1px rgba(0,0,0,.3); }
+#hint { flex: 0 0 auto; max-width: 560px; font: 12px/1.5 var(--ui); color: var(--text-dim); text-align: center; text-wrap: balance; }
+#hint b { color: var(--text); font-weight: 600; }
+#hint button { font: inherit; color: var(--text); background: transparent; border: 1px solid var(--text-dim); border-radius: 6px; padding: 1px 8px; cursor: pointer; }
+#help { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(10,9,8,.78); z-index: 5; padding: 16px; }
+#help .card { background: #24211d; border: 1px solid #3a352f; border-radius: 12px; padding: 18px 22px; max-width: 520px; width: 100%; max-height: 90%; overflow: auto; }
+#help h2 { margin: 0 0 10px; font: 700 15px/1.2 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--case-hi); }
+#help table { width: 100%; border-collapse: collapse; font: 13px/1.4 var(--ui); }
+#help td { padding: 4px 6px; border-bottom: 1px solid #332e29; vertical-align: top; }
+#help td:first-child { font-family: var(--mono); color: #f0d9b5; white-space: nowrap; width: 38%; }
+#help p { font-size: 12px; color: var(--text-dim); margin: 10px 0 0; }
+body.kiosk { background: #000; padding: 0; }
+body.kiosk #device > :not(#screen), body.kiosk #hint { display: none; }
+body.kiosk #device { background: transparent; box-shadow: none; }
+body.kiosk #screen { box-shadow: none; border-radius: 0; }
+@media (prefers-reduced-motion: reduce) { .k { transition: none; } }
+body.kiosk, body.kiosk * { cursor: none; }
+/* Phone mode: the box fills the screen, nothing scrolls or zooms. */
+html.phone, body.phone { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
+body.phone { margin: 0; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); touch-action: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+body.phone #stage { gap: 0; }
+body.phone #hint, body.phone #credit { display: none; }
+body.phone #help { touch-action: pan-y; }
+body.phone #help .card { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+#phoneHelp { display: none; position: absolute; left: 432px; top: 8px; width: 40px; height: 40px; border-radius: 50%; border: 0; padding: 0;
+  background: var(--case-lo); color: var(--case-hi); font: 800 22px/40px var(--ui); box-shadow: inset 0 2px 3px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.15); }
+body.phone #phoneHelp { display: block; }
+.phone-only { display: none; }
+body.phone .phone-only { display: block; }
+</style>
+
+<div id="stage">
+  <div id="fit">
+    <div id="device" aria-label="Brown Box display">
+      <div id="recess"></div>
+      <div id="brand">BROWN BOX</div>
+      <div id="screen"><canvas id="lcd" aria-label="LCD screen"></canvas></div>
+      <div class="col"></div>
+      <div class="pad"></div>
+      <div class="fpad"></div>
+      <div class="screw" style="left:30px;top:22px"></div><div class="screw" style="left:498px;top:22px"></div>
+      <div class="screw" style="left:30px;top:960px"></div><div class="screw" style="left:498px;top:960px"></div>
+      <button id="phoneHelp" type="button" aria-label="How to play">?</button>
+      <!-- keys are placed by script so softkeys line up with the LCD rows -->
+    </div>
+  </div>
+  <div id="hint">Click the keys or use the keyboard: <b>A–G</b> softkeys, <b>0–9</b>, <b>P</b> page, <b>S</b> setup, <b>I</b> info, <b>R</b> run, <b>Backspace</b> CLR, <b>L</b> backlight. Games: arrows + space. <button id="helpBtn" type="button">All keys</button> <button id="kioskBtn" type="button">Kiosk</button></div>
+</div>
+
+<div id="help" hidden>
+  <div class="card" role="dialog" aria-label="Key map">
+    <h2>Key map</h2>
+    <table>
+      <tr><td>A B C D E F G</td><td>Softkeys down the right edge (also the letter keys)</td></tr>
+      <tr><td>0–9 . </td><td>Keypad (number row or numpad)</td></tr>
+      <tr><td>Backspace / Esc / X</td><td>CLR: back, erase, quit a game</td></tr>
+      <tr><td>P / Tab</td><td>PAGE: next page, pause in games</td></tr>
+      <tr><td>S &nbsp; I &nbsp; R</td><td>SETUP, INFO, RUN</td></tr>
+      <tr><td>L</td><td>Backlight (the ◐ key)</td></tr>
+      <tr><td>Arrows</td><td>Same as keypad 4 6 8 2</td></tr>
+      <tr><td>Space / Enter</td><td>Keypad 5 / softkey A</td></tr>
+      <tr><td>K</td><td>Kiosk: screen only, for the Pi build</td></tr>
+      <tr><td>Gamepad</td><td>D-pad = 4 6 8 2, A = 5, B = A, Start = PAGE, Select = CLR</td></tr>
+    </table>
+    <p>Games live under SETUP › More › Arcade. Press H or click outside this box to close.</p>
+  </div>
+</div>
+
+<script>
+/*__FONTS__*/
+/*__JS__*/
+</script>

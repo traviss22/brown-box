@@ -1,0 +1,21 @@
+{
+  "_how": "Copy this file to farmdash.json (next to it, or in ~/brownbox/) and change what you like. Anything left out uses the built-in default.",
+  "markets": [
+    {"sym": "ZC=F", "label": "Corn", "group": "Grains", "fmt": "cents"},
+    {"sym": "ZS=F", "label": "Soybeans", "group": "Grains", "fmt": "cents"},
+    {"sym": "ZW=F", "label": "Wheat", "group": "Grains", "fmt": "cents"},
+    {"sym": "CT=F", "label": "Cotton", "group": "Softs", "dec": 2},
+    {"sym": "LE=F", "label": "Live Cattle", "group": "Livestock", "dec": 2},
+    {"sym": "CL=F", "label": "Crude Oil", "group": "Energy", "dec": 2}
+  ],
+  "news": [
+    {"title": "Grains", "q": "corn OR soybeans futures"},
+    {"title": "My State", "q": "Iowa agriculture"}
+  ],
+  "rivers": "auto",
+  "river_miles": 60,
+  "dates": [
+    {"d": "2027-04-15", "w": "Start planting"},
+    {"d": "2027-03-15", "t": "9:00", "w": "Crop insurance sales closing"}
+  ]
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Brown Box keypad (membrane keypad -> keyboard keys)
+After=multi-user.target
+
+[Service]
+ExecStart=/usr/bin/python3 /home/pi/brownbox/pi/keypad.py run
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
