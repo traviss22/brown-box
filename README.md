@@ -4,7 +4,7 @@
 
 The Brown Box software turns an old in-cab guidance display into a handheld: a 1-bit LCD look, the original keypad, twenty-eight farm-themed arcade games, a set of farm tools, a live market and weather dashboard, a 1996-style web browser, Wi-Fi, Bluetooth and USB GPS. It runs on a Raspberry Pi 4 or 5 behind a small HDMI screen, and the whole thing is one HTML file you can also double-click on any PC to try.
 
-<p align="center"><img src="docs/brownbox.png" width="300" alt="The Brown Box on its RUN page 3 lightbar screen"></p>
+<p align="center"><img src="docs/brownbox.png" width="300" alt="The Brown Box on its RUN page 3 lightbar screen"> <img src="docs/demo.gif" width="300" alt="Gameplay: Pivot Pinball, Snow Day, Fence Line, Bin Crawler and the Campfire toy"></p>
 
 ![Weevil Wars, FarmDash, the weather radar, Solitaire, Row Racer and the Prairie Navigator web browser](docs/screens.png)
 
