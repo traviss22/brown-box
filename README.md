@@ -6,6 +6,12 @@ The Brown Box software turns an old in-cab guidance display into a handheld: a 1
 
 <p align="center"><img src="docs/brownbox.png" width="300" alt="The Brown Box on its RUN page 3 lightbar screen"> <img src="docs/demo.gif" width="300" alt="Gameplay: Pivot Pinball, Snow Day, Fence Line, Bin Crawler and the Campfire toy"></p>
 
+
+
+https://github.com/user-attachments/assets/dc698e20-12d1-448c-8775-848f43c65e8e
+
+
+
 ![Weevil Wars, FarmDash, the weather radar, Solitaire, Row Racer and the Prairie Navigator web browser](docs/screens.png)
 
 > **Fan project.** Brown Box is a hobby tribute built for an original GreenStar-era "brown box" display. It is not affiliated with, endorsed by or supported by Deere & Company. No Deere software or artwork is included.
