@@ -7,7 +7,7 @@ const TOY = {
   key(k, down) {
     if (k === 'BRT') { if (down) { SHELL.settings.backlight = (SHELL.settings.backlight + 1) % 4; SHELL.applySettings(); SHELL.saveSettings(); } return true; }
     if (!down) return false;
-    if (k === 'CLR' || k === 'SETUP' || k === 'INFO') { SND.click(); SHELL.exitApp(TOYS_PAGE); return true; }
+    if (k === 'CLR' || k === 'SETUP' || k === 'INFO') { SND.click(); SHELL.exitApp(SHELL.app && SHELL.app.page2 ? TOYS_PAGE2 : TOYS_PAGE); return true; }
     return false;
   },
   msg(app, s, t = 1.4) { app.toast = s; app.toastT = t; },

@@ -104,8 +104,8 @@ function bootBrownBox() {
   const q = new URLSearchParams(location.search), hash = location.hash.slice(1);
   if (q.has('kiosk') || hash === 'kiosk') UI.toggleKiosk(true);
   const app = q.get('app') || hash || null;
-  const ag = ARCADE_GAMES.concat(ARCADE_GAMES2, EXTRA_GAMES).find(g => g.key === app), tl = TOOL_APPS.find(g => g.key === app);
-  if (ag) { SHELL.go(ARCADE_GAMES2.includes(ag) ? GAMES_PAGE2 : GAMES_PAGE); SHELL.launch(ag.app()); }
+  const ag = ARCADE_GAMES.concat(ARCADE_GAMES2, ARCADE_GAMES3, ARCADE_GAMES4, EXTRA_GAMES).find(g => g.key === app), tl = TOOL_APPS.find(g => g.key === app);
+  if (ag) { SHELL.go(ARCADE_GAMES4.includes(ag) ? GAMES_PAGE4 : ARCADE_GAMES3.includes(ag) ? GAMES_PAGE3 : ARCADE_GAMES2.includes(ag) ? GAMES_PAGE2 : GAMES_PAGE); SHELL.launch(ag.app()); }
   else if (tl) { SHELL.go(TOOLS_PAGE); SHELL.launch(tl.app()); }
   else SHELL.go(BOOT);
   UI.layout(); addEventListener('resize', () => UI.layout());

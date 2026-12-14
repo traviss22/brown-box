@@ -305,7 +305,7 @@ const CONVERT = new ListPage({
 
 // ---------------------------------------------------------------- the page itself
 const TOOLS_PAGE2 = new ListPage({
-  left: 'TOOLS', right: 'PAGE 2', back: () => SETUP2, next: () => TOOLS_PAGE,
+  left: 'TOOLS', right: 'PAGE 2', back: () => SETUP2, next: () => TOOLS_PAGE3,
   items: () => [
     { label: 'Acre Meter', icon: 'play', act: () => SHELL.launch(ACRES) },
     { label: 'Timers', two: true, value: () => { const n = TIMERS.d.cd.filter(c => c.run).length; return n ? n + ' running' : clock(new Date()); }, icon: 'play', act: () => SHELL.launch(TIMERS) },

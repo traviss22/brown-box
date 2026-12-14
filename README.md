@@ -2,7 +2,7 @@
 
 **A late-90s farm guidance display, brought back to life with a Raspberry Pi.**
 
-The Brown Box software turns an old in-cab guidance display into a handheld: a 1-bit LCD look, the original keypad, fourteen farm-themed arcade games, a set of farm tools, a live market and weather dashboard, a 1996-style web browser, Wi-Fi, Bluetooth and USB GPS. It runs on a Raspberry Pi 4 or 5 behind a small HDMI screen, and the whole thing is one HTML file you can also double-click on any PC to try.
+The Brown Box software turns an old in-cab guidance display into a handheld: a 1-bit LCD look, the original keypad, twenty-one farm-themed arcade games, a set of farm tools, a live market and weather dashboard, a 1996-style web browser, Wi-Fi, Bluetooth and USB GPS. It runs on a Raspberry Pi 4 or 5 behind a small HDMI screen, and the whole thing is one HTML file you can also double-click on any PC to try.
 
 <p align="center"><img src="docs/brownbox.png" width="300" alt="The Brown Box on its RUN page 3 lightbar screen"></p>
 
@@ -92,7 +92,7 @@ Handy commands on the Pi:
 - **Settings:** SETUP → System Settings: backlight, LCD ghosting, LCD color (STN Green, Paper White, Amber, Blue Negative), key beep, volume and clock.
 - **Sim speed:** the pretend tractor on the RUN pages drives 4 mph; change it under SETUP → Perf Monitor → Target Speed.
 - **Button Test** (SETUP → More → F) lights up every key as it's pressed, for checking your keypad wiring. Hold CLR for 2 seconds to leave. **Screen Test** (SETUP → More → E) shows patterns for checking a panel.
-- **Straight into a game or tool:** open the page with `?app=` plus one of `weevil`, `racer`, `duster`, `hwy61`, `stacker`, `wagon`, `digsafe`, `online`, `hail`, `solitaire`, `pipe`, `boll`, `drone`, `binyard`, `calc`, `radar`, `farmdash`, `web`, `eightball`, `lava`, `fish`, `sketch`. Add `?kiosk` for the screen only.
+- **Straight into a game or tool:** open the page with `?app=` plus one of `weevil`, `racer`, `duster`, `hwy61`, `stacker`, `wagon`, `digsafe`, `online`, `hail`, `solitaire`, `pipe`, `boll`, `drone`, `binyard`, `bincrawl`, `back40`, `sellsig`, `pull`, `sweeper`, `coyote`, `checkers`, `snowday`, `trail`, `rattrap`, `binbomb`, `stand`, `pinball`, `fence`, `calc`, `radar`, `farmdash`, `web`, `flags`, `eightball`, `lava`, `fish`, `sketch`, `cat`, `globe`, `organ`, `sounds`, `life`, `fire`, `dice`, `radio`, `almanac`. Add `?kiosk` for the screen only.
 
 ## The games (SETUP → More → Arcade)
 | Game | What it is | Keys |
@@ -117,6 +117,30 @@ Handy commands on the Pi:
 | Drone Drop | Lunar Lander with a spray drone; land on the tender trailer in a crosswind before the battery dies; trees and a power line later on | RUN, 2 or INFO lift, 4/6 drift |
 | Bin Yard | Sokoban; push the grain carts into the shed bays, 10 yards (every one checked solvable) | 2 8 4 6 drive, RUN or 0 undo, INFO twice restart, 4/6 on the title pick a yard |
 
+**Arcade page 3:**
+
+| Game | What it is | Keys |
+|---|---|---|
+| Bin Crawler | Doom-style first-person shooter in 1-bit 3D; clear rats, coons and a big hog out of the shop, the grain elevator and the gin; keys, locked doors, a shotgun, an automap | 2/8 walk, 4/6 turn, 1/3 sidestep, RUN fire, 5 open doors, 0 swap guns, INFO map |
+| Back Forty | A small farm sim; 20 years to grow 320 acres: buy ground, drill wells, plant cotton, rice, soybeans or corn, ride out drought, hail and bugs, keep the bank happy. Score is net worth | 2 4 6 8 move, 5 work a field, A next season, B markets, C bank, D bigger planter / plant like last year, E drill a well |
+| Sell Signal | Market a 1,000-acre soybean crop week by week, April to the next May: cash and forward sales, HTAs, basis contracts, put options, storage and crop insurance. Graded against the season-average bid | RUN next week (hold to fast-forward), A cash, B HTA, C basis, D put, E set basis / price futures, G your contracts |
+| Tractor Pull | Pull the sled 300 feet as the weight box slides forward; work the throttle and gears, don't spin the tires or blow the motor. Win a class to move up | hold RUN (or 2) throttle, 6/4 shift up/down |
+| Stump Sweeper | Minesweeper on new ground, with stumps under the grass; three sizes | 2 4 6 8 move, 5 clear (on a number: clear around it), 0 or RUN flag |
+| Coyote Watch | Night-scope shooting gallery; only eyeshine shows in the dark, the scope lights up what's under it. Save the hens, spare the deer and Blue the dog | 2 4 6 8 swing the scope, RUN or 5 fire, 0 reload |
+| Checkers | Against the box (easy, normal, hard) or two players passing the box; forced jumps, multi-jumps, kings | 2 4 6 8 move, 5 pick up / set down, CLR put it back |
+
+**Arcade page 4:**
+
+| Game | What it is | Keys |
+|---|---|---|
+| Snow Day | SkiFree on a feed sack down the back pasture: cedars, fence posts, bales, cows and drifts to jump. Go too far and the Fouke Monster comes out of the woods | 4/6 steer, 2 dig in (slow), 8 straight down, RUN jump (again in the air for a trick) |
+| Delta Trail | Oregon Trail, fall of 1890: haul ten bales by mule wagon 160 miles to the River Landing. Buy supplies, ford or float the creeks, hunt, and keep the family fed and well | RUN travel a day, A pace, B rations, C rest, D hunt (2 4 6 8 aim, RUN shoot), E supplies and party |
+| Rat Trap | Rodent's Revenge in the barn: you're the cat, push whole rows of hay bales to box the rats in until they turn to corn | 2 4 6 8 move and push, 1 3 7 9 diagonals |
+| Bin Bombers | Gorillas on the grain bins: two farmers lob feed sacks, set the angle and power and mind the wind. Against the box or two players taking turns; first to 3 | 2/8 angle, 4/6 power (1/3 by 5), RUN throw, A on the title picks players |
+| Produce Stand | Lemonade Stand with tomatoes and watermelons: two weeks of summer, read the forecast, pick how much, set prices, buy road signs | 2/8 pick a line, 4/6 more or less, RUN open the stand |
+| Pivot Pinball | A farm pinball table: a spinning center-pivot arm, pop bumpers, slingshots, the sprayer-boom drop targets (5,000) and the L-E-G rollovers for a multiplier. Three balls | 4 left flipper, 6 right flipper (1/7 and 3/9 too), hold RUN and let go to launch |
+| Fence Line | Light cycles with two tractors stringing wire; hit any fence and you lose the round. Against the box or two players; first to 3 | 2 4 6 8 steer player 1, A/B turn player 2 left/right, A on the title picks players |
+
 Rock Picker is retired from the menu but still opens with `?app=rocks`.
 
 In every game: **PAGE** pauses, **CLR** twice quits, **◐** changes the backlight, **◐ + 2 / 8** changes the volume.
@@ -124,9 +148,11 @@ In every game: **PAGE** pauses, **CLR** twice quits, **◐** changes the backlig
 Comfortable two-hand play: left thumb on the 2 4 6 8 arrows, right thumb on **RUN** (main action) and **INFO** right above it (second action). Weevil Wars: RUN fires. Row Racer: RUN gas, INFO brake. Delta Duster: RUN sprays, INFO climbs. Bale Stacker: RUN turns, INFO drops. Dig Safe: RUN digs, INFO flags. The old keys still work too.
 
 ## Tools (SETUP → More → Tools)
-Tools has two pages (PAGE flips between them).
-- **Page 1:** FarmDash, Calculator, Weather Radar, Tank Mix, Web Browser, Toys (8-Ball, Lava Lamp, Fish Tank, Sketch Box).
+Tools has four pages (PAGE flips between them).
+- **Page 1:** FarmDash, Calculator, Weather Radar, Tank Mix, Web Browser, Toys (8-Ball, Lava Lamp, Fish Tank, Sketch Box, Barn Cat, and a second page: Snow Globe, Keypad Organ, Barnyard Sounds, Crop Circles, Campfire, Dice & Coin).
 - **Page 2:** Acre Meter, Timers, Field Notes, Bin Calc, Sprayer Check, Unit Convert.
+- **Page 3:** Seed Rate, Yield Check, Shrink & Drying, Delta T, Heat Units, Flag It, Service Due.
+- **Page 4:** Cab Radio, Almanac, Screensaver.
 
 What RUN does inside each tool: Calculator =, Web Browser follow the link, FarmDash next page, Radar play/pause the loop, 8-Ball shake, Lava Lamp heat, Fish Tank feed, Sketch Box pen up/down, Acre Meter start/stop tracing, Timers stopwatch go/stop. In the Tools, CLR or SETUP goes back to the menu.
 
@@ -140,6 +166,29 @@ What RUN does inside each tool: Calculator =, Web Browser follow the link, FarmD
   Keys: A–E jump to a page, PAGE or 4/6 flip pages, 2/8 pick a market or scroll, 5 updates now, 0 turns automatic page turning on or off. It needs Wi-Fi and refreshes every minute. To change the markets, news searches or rivers, or add your own dates, copy `pi/farmdash.example.json` to `pi/farmdash.json` and edit it.
 - **Weather Radar:** a late-90s monochrome radar around your Home Location, centered on home or the nearest NEXRAD site, with range rings, dithered rain, an 8-frame loop, a sweep, storm-track arrows and an ETA plus warning banner for storms headed your way. Softkeys: RNG range (50/100/200 mi), LP loop, CTR center, SRC simulated or live, SWP sweep, TRK tracks; 4/6 step frames. SIM always works; LIVE pulls real radar when the box has Wi-Fi.
 - **Web Browser ("Prairie Navigator"):** surf the real Web like it's 1996: text, underlined links, simple search boxes and dithered black-and-white pictures, with a turning windmill while pages load and a modem speed you can pick (14.4k, 28.8k, 56k or T1). A Open, B Back, C Forward, D Home, E Bookmarks, F Reload / Stop, G Exit; 2/8 scroll, 4/6 pick a link, 5 follow it. Searches go through FrogFind, a search engine made for old computers. No JavaScript runs, so app-style sites come up mostly empty; text news sites, Wikipedia and the weather service work well. It needs Wi-Fi and the Pi.
+
+**Tools page 3**
+- **Seed Rate:** population and row spacing to seeds per foot, inches apart, the 1/1000-acre row length, and pounds or bags for the field. Soybeans, corn, cotton, hybrid rice.
+- **Yield Check:** the standard in-field estimates. Corn from ears, kernel rows and kernels; soybeans from plants, pods and seed size; cotton from bolls per foot; rice from panicles and grains.
+- **Shrink & Drying:** wet bushels and moisture to water shrink, handling shrink, dry bushels and the drying bill (corn, soybeans, rice, wheat, sorghum).
+- **Delta T:** a live spray check for home: temperature, humidity, wind, Delta T, and a real inversion test (the forecast's 80-metre temperature against ground level). Gives GO, CAUTION or NO, plus the next 12 hours.
+- **Heat Units:** cotton DD60s, corn GDDs or rice DD50s since your planting date (type 415 for April 15), with the last 7 days, next 7 days, and rough crop stages.
+- **Flag It:** drop a GPS pin on a rock, washout, weed patch or tile hole, then get an arrow and distance back to it. No GPS? Practice by walking with the keypad.
+- **Service Due:** hours or miles for each machine (tractor, combine, picker, sprayer, skid steer, semi, pickup) and when the oil, filters and grease are due. Press a service line when it's done.
+
+**Toys page 2** (Toys, then PAGE)
+- **Barn Cat** (on Toys page 1): a cat that lives in the box. A feed, B or RUN pet, C laser dot (2 4 6 8 move it), D lights, E name. It gets hungry over real time and now and then walks across the RUN pages.
+- **Snow Globe:** RUN or 5 shakes it, 2 4 6 8 shakes it that way, B day or night.
+- **Keypad Organ:** the number keys play a scale. A voice, B octave, C record, D play back, E pick a song, RUN play it (Old MacDonald, Turkey in the Straw, Oh! Susanna, Home on the Range, Amazing Grace).
+- **Barnyard Sounds:** 1 rooster, 2 cow, 3 pig, 4 sheep, 5 horse, 6 dog, 7 hen, 8 tractor, 9 air horn, 0 train, `.` auctioneer, RUN dinner bell.
+- **Crop Circles:** Conway's Game of Life. RUN go/stop, 0 one step, 5 flip a cell, A seed, B clear, C stamp a pattern, D next pattern, E speed.
+- **Campfire:** A or RUN adds a log, B pokes it, C roasts a marshmallow (don't let it catch).
+- **Dice & Coin:** A dice (2/8 how many), B coin, C spinner (2/8 how many people); RUN or 5 rolls.
+
+**Tools page 4**
+- **Cab Radio:** internet radio drawn like a dash radio. Bands (A/B): LOCAL stations near your Home Location, classic country, new country, bluegrass, news. 4/6 tune, RUN play/stop. Needs Wi-Fi.
+- **Almanac:** today's sunrise, sunset and day length, the moon phase, average first and last frost for home (from ten years of weather history, fetched once a year), and a saying for the day.
+- **Screensaver:** after so many idle minutes (Start After), the screen runs Flying Tractors, Pipes, Starfield or a Bouncing Clock (or mixes them up). Any key wakes it.
 - **Calculator:** 7-segment readout and an adding-machine paper tape. Keypad types numbers. Softkeys A–F are + − × ÷ = ±; PAGE (or G) switches them to % √ ± M+ MR MC. RUN is =. CLR erases a digit; CLR twice is all clear. SETUP goes back to Tools.
 - **Tank Mix:** tank size, spray rate (GPA), product rate and unit, field acres -> acres per tank, product per tank, and loads for the field. Values are remembered.
 - **Magic 8-Ball:** think of a question and press 5 (or A). It shakes, then the answer floats up through the dark liquid. Farm answers mixed in with the classics. B turns it back to the 8.
@@ -318,6 +367,8 @@ Everything is free and public. There are no accounts, keys or passwords anywhere
 - Futures: Yahoo Finance chart data (delayed, unofficial; for fun, not for trading)
 - News: Google News RSS searches
 - USDA report dates: [usda.gov/wasde](https://www.usda.gov/oce/commodity/wasde) and the NASS calendar (the dates list in `pi/brownbox_farmdash.py` runs through 2027)
+- Cab Radio stations: [Radio Browser](https://www.radio-browser.info/) (a free, community-run station directory)
+- Almanac frost dates and Heat Units history: the [Open-Meteo](https://open-meteo.com/) historical weather API
 - Web search: [FrogFind](http://frogfind.com/)
 
 ## Credits and license

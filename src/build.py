@@ -7,8 +7,8 @@ slim = lambda t: '\n'.join(l.strip() for l in t.split('\n') if l.strip() and not
 here = os.path.dirname(os.path.abspath(__file__))
 r = lambda f: open(os.path.join(here, f), encoding='utf-8').read()
 FILES = ['engine.js', 'sprites.js', 'shell.js', 'gamekit.js', 'weevil.js', 'duster.js', 'hwy61.js', 'wagon.js', 'stacker.js', 'online.js', 'rocks.js',
-         'digsafe.js', 'hail.js', 'racer.js', 'pipe.js', 'boll.js', 'drone.js', 'binyard.js', 'solitaire.js', 'calc.js', 'radar.js', 'toys.js', 'net.js',
-         'home.js', 'web.js', 'tools2.js', 'fdash_demo.js', 'fdash.js', 'live.js', 'main.js']
+         'digsafe.js', 'hail.js', 'racer.js', 'pipe.js', 'boll.js', 'drone.js', 'binyard.js', 'solitaire.js', 'bincrawl.js', 'back40.js', 'sellsig.js', 'pull.js', 'sweeper.js', 'coyote.js', 'checkers.js', 'snowday.js', 'trail.js', 'rattrap.js', 'binbomb.js', 'stand.js', 'pinball.js', 'fence.js', 'calc.js', 'radar.js', 'toys.js', 'toys2.js', 'net.js',
+         'home.js', 'web.js', 'tools2.js', 'tools3.js', 'tools4.js', 'fdash_demo.js', 'fdash.js', 'live.js', 'main.js']
 
 page = r('page.html').replace('/*__FONTS__*/', 'const FONTS = ' + r('fonts.json') + ';')
 page = page.replace('/*__JS__*/', '\n'.join(slim(r(f)) for f in FILES))

@@ -165,6 +165,7 @@ const SHELL = {
   draw() {
     if (this.app) { this.app.draw(); if (LIVE.power.ok && LIVE.power.shutdown_in > 0) { G.fill(0, 140, W, 30, 1); G.text('Battery flat: off in ' + LIVE.power.shutdown_in + ' s', 120, 148, 'b', 0, 'center'); } this.volBar(); return; }
     if (this.page) this.page.draw();
+    if (typeof CATWALK !== 'undefined') CATWALK.draw();
     if (this.overlay) this.overlay.draw();
     if (this.toastT > 0 && this.toast) {
       const w = Math.max(150, G.measure(this.toast, 'b') + 20);
@@ -174,7 +175,7 @@ const SHELL = {
     this.volBar();
   },
   launch(app) { IN.textHook = null; if (this.overlay && this.overlay.isText) this.overlay = null; this.app = app; IN.releaseAll(); app.start(); },
-  exitApp(to) { const a = this.app; this.app = null; if (a && a.stop) a.stop(); IN.releaseAll(); this.go(to || (ARCADE_GAMES2.some(g => g.app() === a) ? GAMES_PAGE2 : GAMES_PAGE)); },
+  exitApp(to) { const a = this.app; this.app = null; if (a && a.stop) a.stop(); IN.releaseAll(); this.go(to || (ARCADE_GAMES4.some(g => g.app() === a) ? GAMES_PAGE4 : ARCADE_GAMES3.some(g => g.app() === a) ? GAMES_PAGE3 : ARCADE_GAMES2.some(g => g.app() === a) ? GAMES_PAGE2 : GAMES_PAGE)); },
   fault(err) { const a = this.app; this.app = null; try { if (a && a.stop) a.stop(); } catch (e) { } this.overlay = null; IN.textHook = null; FAULT.msg = String(err && err.message || err); this.go(FAULT); },
 };
 
@@ -528,7 +529,7 @@ const INFO_TRACK = infoDetail('TRACKING', () => [['Mode', ['Straight', 'Curves',
 const INFO_DOC = infoDetail('FIELD DOC', () => [['Client', CLIENTS[SIM.client]], ['Farm', FARMS[SIM.farm]], ['Field', FIELDS[SIM.field]], ['Operation', OPS[SIM.op]], ['Crop', CROPS[SIM.crop]], ['Area', fmt(SIM.area, 2) + ' ac'], ['Distance', Math.round(SIM.dist) + ' ft'], ['Time', fmtTime(SIM.recTime)], ['Points', String(SIM.points)]]);
 const INFO_RECV = infoDetail('RECEIVER', () => LIVE.gpsActive() ? LIVE.recvRows() : [['Signal', SIM.sigName()], ['Position', '3D Fix'], ['Satellites', String(SIM.sats)], ['PDOP', fmt(SIM.pdop)], ['Latitude', fmt(SIM.lat, 5) + ' N'], ['Longitude', fmt(-SIM.lon, 5) + ' W'], ['Altitude', SIM.alt + ' ft'], ['Heading', ['N', 'S'][SIM.track % 2]], ['Corr. Age', (1 + Math.round(Math.abs(Math.sin(SIM.t)) * 2)) + ' s']]);
 const INFO_PERF = infoDetail('PERF MON', () => [['Ground Speed', fmt(SIM.speed) + ' mph'], ['Source', ['GPS', 'Radar', 'Wheel'][SIM.speedSrc]], ['Width', SIM.width + ' ft'], ['Productivity', fmt(SIM.speed * SIM.width / 8.25) + ' ac/h'], ['Engine Hours', fmt(SIM.hours)], ['Fuel', Math.round(SIM.fuel) + ' %']]);
-const INFO_DISP = infoDetail('DISPLAY', () => [['Software', 'Brown Box OS 1.0'], ['Screen', '240 x 320 mono'], ['Frame rate', Math.round(MAIN.fps) + ' fps'], ['Uptime', fmtTime(SHELL.t)], ['Backlight', (SHELL.settings.backlight + 1) + ' of 4'], ['Keys pressed', String(MAIN.keyCount)], ['Weevil Wars hi', String(STORE.get('hi.weevil', 0))], ['Duster hi', String(STORE.get('hi.duster', 0))]].concat(LIVE.powerRows()));
+const INFO_DISP = infoDetail('DISPLAY', () => [['Software', 'Brown Box OS 1.1'], ['Screen', '240 x 320 mono'], ['Frame rate', Math.round(MAIN.fps) + ' fps'], ['Uptime', fmtTime(SHELL.t)], ['Backlight', (SHELL.settings.backlight + 1) + ' of 4'], ['Keys pressed', String(MAIN.keyCount)], ['Weevil Wars hi', String(STORE.get('hi.weevil', 0))], ['Duster hi', String(STORE.get('hi.duster', 0))]].concat(LIVE.powerRows()));
 const INFO1 = new ListPage({
   left: 'INFO', footer: true, back: () => RUN_PAGES[RUN_STATE.page],
   items: [
@@ -615,10 +616,30 @@ const ARCADE_GAMES2 = [
   { name: 'Drone Drop', key: 'drone', app: () => DRONE, icon: () => { G.fill(7, 4, 7, 3, 1); G.hline(0, 6, 2); G.hline(14, 20, 2); G.line(7, 5, 3, 2); G.line(13, 5, 17, 2); G.hline(6, 14, 10); } },
   { name: 'Bin Yard', key: 'binyard', app: () => BINYARD, icon: () => { G.rect(3, 1, 13, 8); G.line(3, 1, 15, 8); G.fillCircle(6, 10, 1, 1); G.fillCircle(13, 10, 1, 1); } },
 ];
+// Arcade page 3
+const ARCADE_GAMES3 = [
+  { name: 'Bin Crawler', key: 'bincrawl', app: () => BCRAWL, icon: () => { G.line(0, 0, 6, 4); G.line(0, 12, 6, 8); G.vline(6, 4, 8); G.line(20, 0, 14, 4); G.line(20, 12, 14, 8); G.vline(14, 4, 8); G.hline(6, 14, 4); G.hline(6, 14, 8); } },
+  { name: 'Back Forty', key: 'back40', app: () => BACK40, icon: () => { G.rect(0, 1, 9, 5); G.rect(11, 1, 9, 5); G.rect(0, 7, 20, 5); for (let x = 2; x < 9; x += 2) G.vline(x, 2, 4); } },
+  { name: 'Sell Signal', key: 'sellsig', app: () => SELLSIG, icon: () => { G.line(0, 10, 5, 6); G.line(5, 6, 9, 8); G.line(9, 8, 15, 2); G.line(15, 2, 20, 4); G.hline(0, 20, 12); } },
+  { name: 'Tractor Pull', key: 'pull', app: () => PULL, icon: () => { G.rect(0, 5, 7, 5); G.fillCircle(3, 9, 2, 1); G.rect(8, 6, 12, 4); G.line(7, 8, 8, 8); G.vline(14, 2, 6); } },
+  { name: 'Stump Sweeper', key: 'sweeper', app: () => SWEEPER, icon: () => { G.rect(0, 0, 7, 7); G.rect(6, 0, 7, 7); G.rect(12, 0, 7, 7); G.hline(8, 10, 2); G.hline(8, 10, 3); G.hline(8, 10, 4); G.text('1', 1, -2, 's'); } },
+  { name: 'Coyote Watch', key: 'coyote', app: () => COYOTE, icon: () => { G.circle(10, 6, 5); G.hline(3, 17, 6); G.vline(10, 0, 12); } },
+  { name: 'Checkers', key: 'checkers', app: () => CHECKERS, icon: () => { G.rect(0, 0, 20, 12); for (let y = 0; y < 3; y++) for (let x = 0; x < 5; x++) if ((x + y) % 2) for (let i = 0; i < 4; i++) G.hline(x * 4, x * 4 + 3, y * 4 + i); } },
+];
+// Arcade page 4
+const ARCADE_GAMES4 = [
+  { name: 'Snow Day', key: 'snowday', app: () => SNOWDAY, icon: () => { G.line(1, 11, 5, 1); G.line(5, 1, 9, 11); G.hline(1, 9, 11); G.circle(15, 2, 2); G.vline(15, 4, 8); G.line(15, 8, 13, 11); G.line(15, 8, 17, 11); G.line(12, 12, 20, 9); } },
+  { name: 'Delta Trail', key: 'trail', app: () => DTRAIL, icon: () => { G.rect(2, 5, 15, 4); G.line(3, 5, 5, 1); G.hline(5, 14, 1); G.line(14, 1, 16, 5); G.circle(5, 10, 2); G.circle(14, 10, 2); } },
+  { name: 'Rat Trap', key: 'rattrap', app: () => RATTRAP, icon: () => { G.rect(0, 0, 6, 6); G.rect(6, 0, 6, 6); G.rect(0, 6, 6, 6); G.circle(16, 8, 3); G.px(14, 4); G.px(18, 4); G.line(19, 9, 21, 12); } },
+  { name: 'Bin Bombers', key: 'binbomb', app: () => BINBOMB, icon: () => { G.rect(0, 5, 6, 7); G.line(0, 5, 3, 2); G.line(3, 2, 5, 5); G.rect(14, 5, 6, 7); G.line(14, 5, 17, 2); G.line(17, 2, 19, 5); G.px(6, 2); G.px(8, 0); G.px(10, 0); G.px(12, 1); } },
+  { name: 'Produce Stand', key: 'stand', app: () => STAND, icon: () => { G.hline(0, 20, 0); G.hline(0, 20, 3); for (let x = 0; x <= 20; x += 4) G.vline(x, 0, 3); G.rect(2, 7, 17, 3); G.vline(3, 10, 12); G.vline(17, 10, 12); G.circle(7, 6, 1); G.circle(12, 6, 1); } },
+  { name: 'Pivot Pinball', key: 'pinball', app: () => PINBALL, icon: () => { G.circle(10, 4, 4); G.line(1, 8, 7, 11); G.line(19, 8, 13, 11); G.circle(3, 2, 1); G.circle(17, 2, 1); } },
+  { name: 'Fence Line', key: 'fence', app: () => FENCE, icon: () => { G.hline(0, 9, 2); G.vline(9, 2, 9); G.hline(9, 14, 9); G.rect(13, 8, 3, 3); for (let x = 20; x > 8; x -= 2) G.px(x, 5); G.vline(9, 5, 5); } },
+];
 // Retired from the menu (code kept, still reachable with ?app=rocks): Rock Picker
 const EXTRA_GAMES = [{ name: 'Rock Picker', key: 'rocks', app: () => ROCKS }];
 const gamesPage = (list, n) => new ListPage({
-  left: 'ARCADE', right: 'PAGE ' + n, back: () => SETUP2, next: () => n === 1 ? GAMES_PAGE2 : GAMES_PAGE,
+  left: 'ARCADE', right: 'PAGE ' + n, back: () => SETUP2, next: () => n === 1 ? GAMES_PAGE2 : n === 2 ? GAMES_PAGE3 : n === 3 ? GAMES_PAGE4 : GAMES_PAGE,
   items: () => list.map((g, i) => ({ slot: i, label: g.name, two: true, value: () => g.key === 'binyard' ? STORE.get('hi.binyard', 0) + ' of ' + BY_LEVELS.length : 'HI ' + STORE.get('hi.' + g.key, 0), icon: 'play', act: () => SHELL.launch(g.app()) })),
   extra() {
     list.forEach((g, i) => {
@@ -629,7 +650,7 @@ const gamesPage = (list, n) => new ListPage({
     G.text('PAGE: more games', 120, 4, 's', 1, 'center');
   },
 });
-const GAMES_PAGE = gamesPage(ARCADE_GAMES, 1), GAMES_PAGE2 = gamesPage(ARCADE_GAMES2, 2);
+const GAMES_PAGE = gamesPage(ARCADE_GAMES, 1), GAMES_PAGE2 = gamesPage(ARCADE_GAMES2, 2), GAMES_PAGE3 = gamesPage(ARCADE_GAMES3, 3), GAMES_PAGE4 = gamesPage(ARCADE_GAMES4, 4);
 
 // ---------- tools ----------
 const TANK = { tank: 500, gpa: 10, rate: 32, unit: 0, acres: 80 };
@@ -663,11 +684,21 @@ const TOOL_APPS = [
   { name: 'Lava Lamp', key: 'lava', app: () => LAVA },
   { name: 'Fish Tank', key: 'fish', app: () => FISHTANK },
   { name: 'Sketch Box', key: 'sketch', app: () => SKETCH },
+  { name: 'Barn Cat', key: 'cat', app: () => BARNCAT },
+  { name: 'Snow Globe', key: 'globe', app: () => SNOWGLOBE },
+  { name: 'Keypad Organ', key: 'organ', app: () => ORGAN },
+  { name: 'Barnyard Sounds', key: 'sounds', app: () => SOUNDBOARD },
+  { name: 'Crop Circles', key: 'life', app: () => LIFE },
+  { name: 'Campfire', key: 'fire', app: () => CAMPFIRE },
+  { name: 'Dice & Coin', key: 'dice', app: () => DICE },
   { name: 'Web Browser', key: 'web', app: () => WEB },
   { name: 'FarmDash', key: 'farmdash', app: () => FDASH },
   { name: 'Acre Meter', key: 'acres', app: () => ACRES },
   { name: 'Timers', key: 'timers', app: () => TIMERS },
   { name: 'Field Notes', key: 'notes', app: () => NOTES },
+  { name: 'Flag It', key: 'flags', app: () => FLAGIT },
+  { name: 'Cab Radio', key: 'radio', app: () => CABRADIO },
+  { name: 'Almanac', key: 'almanac', app: () => ALMANAC },
 ];
 const TOOLS_PAGE = new ListPage({
   left: 'TOOLS', right: 'PAGE 1', back: () => SETUP2, next: () => TOOLS_PAGE2,
@@ -683,12 +714,14 @@ const TOOLS_PAGE = new ListPage({
   ],
 });
 const TOYS_PAGE = new ListPage({
-  left: 'TOOLS', right: 'TOYS', back: () => TOOLS_PAGE,
+  left: 'TOOLS', right: 'TOYS', back: () => TOOLS_PAGE, next: () => TOYS_PAGE2,
   items: () => [
     { label: 'Magic 8-Ball', icon: 'play', act: () => SHELL.launch(EIGHTBALL) },
     { label: 'Lava Lamp', icon: 'play', act: () => SHELL.launch(LAVA) },
     { label: 'Fish Tank', icon: 'play', act: () => SHELL.launch(FISHTANK) },
     { label: 'Sketch Box', icon: 'play', act: () => SHELL.launch(SKETCH) },
+    { label: 'Barn Cat', two: true, value: () => { const d = STORE.get('cat', null); return d ? d.name : 'adopt one'; }, icon: 'play', act: () => SHELL.launch(BARNCAT) },
+    { label: 'More Toys', icon: 'arrow', act: () => SHELL.go(TOYS_PAGE2) },
     backItem(() => TOOLS_PAGE),
   ],
 });
