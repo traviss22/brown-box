@@ -2,7 +2,7 @@
 
 **A late-90s farm guidance display, brought back to life with a Raspberry Pi.**
 
-The Brown Box software turns an old in-cab guidance display into a handheld: a 1-bit LCD look, the original keypad, twenty-one farm-themed arcade games, a set of farm tools, a live market and weather dashboard, a 1996-style web browser, Wi-Fi, Bluetooth and USB GPS. It runs on a Raspberry Pi 4 or 5 behind a small HDMI screen, and the whole thing is one HTML file you can also double-click on any PC to try.
+The Brown Box software turns an old in-cab guidance display into a handheld: a 1-bit LCD look, the original keypad, twenty-eight farm-themed arcade games, a set of farm tools, a live market and weather dashboard, a 1996-style web browser, Wi-Fi, Bluetooth and USB GPS. It runs on a Raspberry Pi 4 or 5 behind a small HDMI screen, and the whole thing is one HTML file you can also double-click on any PC to try.
 
 <p align="center"><img src="docs/brownbox.png" width="300" alt="The Brown Box on its RUN page 3 lightbar screen"></p>
 
